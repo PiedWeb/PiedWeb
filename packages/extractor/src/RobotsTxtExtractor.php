@@ -26,7 +26,7 @@ final class RobotsTxtExtractor
         $cache = new FilesystemAdapter();
 
         /** @var string */
-        $body = $cache->get('robotstxt_'.$origin, function (ItemInterface $item) use ($origin): string {
+        $body = $cache->get(hash('sha256', 'robotstxt_'.$origin), function (ItemInterface $item) use ($origin): string {
             $item->expiresAfter(172800);
 
             return $this->getBody($origin);

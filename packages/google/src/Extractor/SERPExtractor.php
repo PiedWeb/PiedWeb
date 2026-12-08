@@ -297,7 +297,7 @@ class SERPExtractor
         // bcmath fallback: convert hex to decimal digit by digit
         $dec = '0';
         foreach (str_split($hex) as $digit) {
-            $dec = bcadd(bcmul($dec, '16'), (string) hexdec($digit));
+            $dec = bcadd(bcmul($dec, '16'), (string) \intval($digit, 16));
         }
 
         return $dec;

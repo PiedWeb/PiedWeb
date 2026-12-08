@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\Config\RectorConfig;
 use Rector\Core\Configuration\Option;
 use Rector\Core\ValueObject\PhpVersion;
@@ -23,10 +22,12 @@ return static function (RectorConfig $rectorConfig): void {
         $paths
     ));
 
-    $rectorConfig->skip([
-        __DIR__.'packages/*/var/*',
-        FlipTypeControlToUseExclusiveTypeRector::class,
-    ]);
+    $skip = [__DIR__.'packages/*/var/*'];
+    $flipTypeRule = 'Rector\\CodeQuality\\Rector\\Identical\\FlipTypeControlToUseExclusiveTypeRector';
+    if (class_exists($flipTypeRule)) {
+        $skip[] = $flipTypeRule;
+    }
+    $rectorConfig->skip($skip);
 
     // $parameters->rule(Option::PHP_VERSION_FEATURES, PhpVersion::PHP_80);
     // $containerConfigurator->import(SetList::PHP_80);
@@ -35,7 +36,6 @@ return static function (RectorConfig $rectorConfig): void {
         LevelSetList::UP_TO_PHP_80,
         LevelSetList::UP_TO_PHP_81,
         SetList::CODING_STYLE,
-        SetList::EARLY_RETURN,
         SetList::TYPE_DECLARATION,
         // SetList::DEAD_CODE,
         /*
@@ -43,4 +43,11 @@ return static function (RectorConfig $rectorConfig): void {
         SetList::PRIVATIZATION,
         */
     ]);
+
+    // Recent Rector releases include these rules in CODE_QUALITY.
+    $earlyReturnSet = SetList::class.'::EARLY_RETURN';
+    $earlyReturnSetPath = defined($earlyReturnSet) ? constant($earlyReturnSet) : null;
+    if (is_string($earlyReturnSetPath)) {
+        $rectorConfig->sets([$earlyReturnSetPath]);
+    }
 };
