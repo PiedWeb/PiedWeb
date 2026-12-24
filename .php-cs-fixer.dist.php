@@ -16,6 +16,7 @@ return (new PhpCsFixer\Config())
         '@DoctrineAnnotation' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,
+        'declare_strict_types' => false, // recent @Symfony:risky removes existing declarations
         'array_syntax' => ['syntax' => 'short'],
         'array_indentation' => true,
         'trim_array_spaces' => true,
