@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace PiedWeb\Curl\Test;
 
 use PiedWeb\Curl\Helper;

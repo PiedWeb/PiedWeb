@@ -213,6 +213,10 @@ async function launchBrowser(
         '--no-sandbox',
         '--disable-setuid-sandbox',
 
+        // Chrome 159 stopped falling back to SwiftShader on its own: without a GPU every WebGL
+        // context is null, which leaves emulate() no context to patch.
+        ...(headless ? ['--enable-unsafe-swiftshader'] : []),
+
         // '--single-process',
         // '--no-zygote',
       ],

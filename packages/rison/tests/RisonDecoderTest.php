@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace PiedWeb\Rison\Test;
 
 use PiedWeb\Rison as R;
