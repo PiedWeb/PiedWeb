@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PiedWeb\Crawler\Test;
 
 use PiedWeb\Crawler\Crawler;

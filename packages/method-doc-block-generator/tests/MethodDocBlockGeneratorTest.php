@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PiedWeb\MethodDocBlockGenerator\Test;
 
 use PiedWeb\MethodDocBlockGenerator\MethodDocBlockGenerator;
